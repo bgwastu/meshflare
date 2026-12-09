@@ -39,7 +39,7 @@
     "croner": "^9.0.0",
     "drizzle-kit": "^0.31.4",
     "typescript": "^5.9.3",
-    "vite": "^8.1.5",
+    "vite": "^8.1.7",
     "wrangler": "4"
   }
 }
