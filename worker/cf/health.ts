@@ -49,7 +49,7 @@ export async function checkMaintenanceHealth(cf: CloudflareClient, env: Env): Pr
   if (settings.dnsFilterEnabled) {
     if (settings.dnsFilterStatus === "error") {
       inSync = false;
-      detail = "Last sync failed — run repair";
+      detail = settings.dnsFilterError || "Last sync failed — run repair";
     } else if (!remoteRule && settings.dnsFilterStatus !== "pending_enable" && settings.dnsFilterStatus !== "syncing") {
       inSync = false;
       detail = "Block rule missing remotely (manually deleted?)";
@@ -109,16 +109,15 @@ export async function checkMaintenanceHealth(cf: CloudflareClient, env: Env): Pr
 }
 
 /**
- * Repair out-of-sync state: rebuild the DNS filter from scratch (a plain re-enable
- * would resume at the stored cursor and never recreate missing lists) and force
- * a full Mesh DNS resync.
+ * Repair out-of-sync state: restart the DNS filter upload from the first list
+ * (recreating any that are missing) and force a full Mesh DNS resync.
  */
 export async function repairMaintenance(cf: CloudflareClient, env: Env): Promise<MaintenanceHealth> {
   const settings = await getSettings(env);
   await updateAppData(env.DB, {
     dnsFilterStatus: settings.dnsFilterEnabled ? "pending_refresh" : "pending_disable",
   });
-  await processDnsFilterTick(cf, env).catch(() => undefined);
   await syncMeshDns(cf, env, { purgeAllUnmatched: true }).catch(() => undefined);
+  await processDnsFilterTick(cf, env).catch(() => undefined);
   return checkMaintenanceHealth(cf, env);
 }

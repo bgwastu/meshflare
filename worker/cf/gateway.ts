@@ -16,31 +16,22 @@ export type GatewayRule = {
   precedence?: number;
 };
 
-type GatewayList = {
+export type GatewayList = {
   id: string;
   name: string;
 };
 
 type GatewayRuleFilters = "dns" | "http" | "network" | "resolve";
 
-async function listAllPages<T>(cf: CloudflareClient, path: string): Promise<T[]> {
-  const PER_PAGE = 100;
-  const all: T[] = [];
-  for (let page = 1; page <= 50; page += 1) {
-    const res = await cf.request<T[]>("GET", cf.accountPath(`${path}?per_page=${PER_PAGE}&page=${page}`));
-    const batch = res.result ?? [];
-    all.push(...batch);
-    if (batch.length < PER_PAGE) break;
-  }
-  return all;
+// Gateway returns rules and lists in one response: these endpoints do not paginate.
+export async function listGatewayRules(cf: CloudflareClient): Promise<GatewayRule[]> {
+  const res = await cf.request<GatewayRule[]>("GET", cf.accountPath("/gateway/rules"));
+  return res.result ?? [];
 }
 
-export function listGatewayRules(cf: CloudflareClient): Promise<GatewayRule[]> {
-  return listAllPages<GatewayRule>(cf, "/gateway/rules");
-}
-
-export function listGatewayLists(cf: CloudflareClient): Promise<GatewayList[]> {
-  return listAllPages<GatewayList>(cf, "/gateway/lists");
+export async function listGatewayLists(cf: CloudflareClient): Promise<GatewayList[]> {
+  const res = await cf.request<GatewayList[]>("GET", cf.accountPath("/gateway/lists"));
+  return res.result ?? [];
 }
 
 export async function upsertGatewayRule(
@@ -93,11 +84,27 @@ export async function createGatewayDomainList(
   name: string,
   description: string,
   domains: string[],
-): Promise<void> {
-  await cf.request("POST", cf.accountPath("/gateway/lists"), {
+): Promise<GatewayList> {
+  const res = await cf.request<GatewayList>("POST", cf.accountPath("/gateway/lists"), {
     name,
     description,
     type: "DOMAIN",
+    items: domains.map((value) => ({ value })),
+  });
+  return res.result;
+}
+
+/** Overwrite every item of a list without detaching it from the rules that use it. */
+export async function replaceGatewayList(
+  cf: CloudflareClient,
+  listId: string,
+  name: string,
+  description: string,
+  domains: string[],
+): Promise<void> {
+  await cf.request("PUT", cf.accountPath(`/gateway/lists/${listId}`), {
+    name,
+    description,
     items: domains.map((value) => ({ value })),
   });
 }

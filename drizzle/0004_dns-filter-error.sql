@@ -1,0 +1,1 @@
+ALTER TABLE `settings` ADD `dns_filter_error` text;

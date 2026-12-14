@@ -37,6 +37,7 @@ export function settingsFromData(d: AppData): Settings {
     dnsFilterStatus: d.dnsFilterStatus || "idle",
     dnsFilterUrl: normalizeFilterUrl(d.dnsFilterUrl || DEFAULT_FILTER_URL),
     dnsFilterLastSyncedAt: d.dnsFilterLastSyncedAt || null,
+    dnsFilterError: d.dnsFilterError || null,
     meshSuffix: normalizeMeshSuffix(d.meshSuffix || "mesh"),
     lastDnsSyncAt: d.lastDnsSyncAt || null,
     lastCleanupAt: d.lastCleanupAt || null,
@@ -72,6 +73,7 @@ export async function updateSettings(
   }
   if (patch.meshSuffix !== undefined) next.meshSuffix = normalizeMeshSuffix(patch.meshSuffix);
   if (patch.dnsFilterEnabled !== undefined) next.dnsFilterEnabled = patch.dnsFilterEnabled;
+  if (dnsFilterStatus !== before.dnsFilterStatus) next.dnsFilterError = null;
 
   await updateAppData(env.DB, next);
   return { before, after: settingsFromData({ ...data, ...next }) };

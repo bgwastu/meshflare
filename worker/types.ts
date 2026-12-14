@@ -8,6 +8,7 @@ export type AppData = {
   dnsFilterUrl: string;
   dnsFilterLastSyncedAt: string | null;
   dnsFilterCursor: number;
+  dnsFilterError: string | null;
   meshSuffix: string;
   lastDnsSyncAt: string | null;
   lastCleanupAt: string | null;
@@ -35,6 +36,8 @@ export type Env = {
   CLOUDFLARE_ACCOUNT_ID: string;
   CLOUDFLARE_API_TOKEN?: string;
   MESHFLARE_PASSWORD?: string;
+  /** Pinged after each successful maintenance run. */
+  HEARTBEAT_URL?: string;
   DATA_DIR: string;
   PORT: string;
   /** When true/1, serve fixture inventory and reject writes. */
@@ -120,6 +123,7 @@ export type Settings = {
   dnsFilterStatus: string;
   dnsFilterUrl: string;
   dnsFilterLastSyncedAt?: string | null;
+  dnsFilterError?: string | null;
   meshSuffix: string;
   lastDnsSyncAt?: string | null;
   lastCleanupAt?: string | null;

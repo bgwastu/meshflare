@@ -14,6 +14,7 @@ export const settings = sqliteTable("settings", {
   dnsMissingSinceJson: text("dns_missing_since_json").notNull().default("{}"),
   nodeBindingsJson: text("node_bindings_json").notNull().default("{}"),
   meshLabelsJson: text("mesh_labels_json").notNull().default("{}"),
+  dnsFilterError: text("dns_filter_error"),
 });
 
 export const schema = { settings };
