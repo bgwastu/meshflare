@@ -63,9 +63,9 @@ Deploy:  bun run deploy
 Branch:  main
 ```
 
-The build token must be a user API token with the default Workers Builds
-permissions plus **D1 Edit**, because the deploy command applies migrations. The
-automatically created token does not include D1.
+The build token needs **D1 Edit** on top of the Workers permissions, because the
+deploy command applies migrations. Check this if you attach your own token or
+reuse an older one.
 
 Build variables:
 
