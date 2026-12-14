@@ -374,6 +374,7 @@
       "statusLabel": "Konfigurationsintegrität",
       "healthyNotice": "Alle Cloudflare Zero Trust-Konfigurationen sind vollständig synchronisiert und fehlerfrei.",
       "degradedNotice": "Diskrepanz zwischen Datenbankstatus und Cloudflare Gateway festgestellt.",
+      "staleSync": "Seit über einer Stunde keine erfolgreiche DNS-Synchronisierung. Prüfe das Cloudflare-API-Token und die Serverprotokolle.",
       "outOfSync": "Nicht synchron",
       "runNow": "Jetzt ausführen",
       "lastRun": "Letzte Ausführung {{when}}.",

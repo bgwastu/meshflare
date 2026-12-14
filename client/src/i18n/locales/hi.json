@@ -374,6 +374,7 @@
       "statusLabel": "कॉन्फ़िगरेशन अखंडता",
       "healthyNotice": "सभी Cloudflare Zero Trust कॉन्फ़िगरेशन पूरी तरह से समन्वयित और स्वस्थ हैं।",
       "degradedNotice": "डेटाबेस स्थिति और Cloudflare Gateway के बीच असमानता पाई गई।",
+      "staleSync": "एक घंटे से अधिक समय से कोई DNS सिंक सफल नहीं हुआ है। Cloudflare API टोकन और सर्वर लॉग जाँचें।",
       "outOfSync": "सिंक से बाहर",
       "runNow": "अभी चलाएं",
       "lastRun": "अंतिम बार चलाया गया {{when}}।",

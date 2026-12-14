@@ -374,6 +374,7 @@
       "statusLabel": "Configuration Integrity",
       "healthyNotice": "All Cloudflare Zero Trust configurations are fully synchronized and healthy.",
       "degradedNotice": "Desynchronization detected between database state and Cloudflare Gateway.",
+      "staleSync": "No successful DNS sync for over an hour. Check the Cloudflare API token and the server logs.",
       "outOfSync": "Out of sync",
       "runNow": "Run now",
       "lastRun": "Last run {{when}}.",

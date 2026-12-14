@@ -382,6 +382,7 @@
       "statusLabel": "سلامة التكوين",
       "healthyNotice": "جميع تكوينات Cloudflare Zero Trust متزامنة تماماً وسليمة.",
       "degradedNotice": "تم اكتشاف عدم تطابق بين حالة قاعدة البيانات وسياسات Cloudflare Gateway.",
+      "staleSync": "لم تنجح أي مزامنة DNS منذ أكثر من ساعة. تحقق من رمز Cloudflare API وسجلات الخادم.",
       "outOfSync": "غير متزامن",
       "runNow": "شغّل الآن",
       "lastRun": "آخر تشغيل {{when}}.",

@@ -93,6 +93,7 @@ export type Settings = {
   offlineDays: number;
   dnsFilterEnabled: boolean;
   dnsFilterStatus: string;
+  dnsFilterError?: string | null;
   dnsFilterUrl: string;
   dnsFilterLastSyncedAt?: string | null;
   meshSuffix: string;

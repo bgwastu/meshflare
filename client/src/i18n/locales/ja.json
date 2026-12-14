@@ -374,6 +374,7 @@
       "statusLabel": "設定整合性",
       "healthyNotice": "すべての Cloudflare Zero Trust 設定は完全に同期され正常です。",
       "degradedNotice": "データベース状態と Cloudflare Gateway の間で不整合が検出されました。",
+      "staleSync": "1時間以上、DNS同期が成功していません。Cloudflare APIトークンとサーバーログを確認してください。",
       "outOfSync": "同期ずれ",
       "runNow": "今すぐ実行",
       "lastRun": "前回の実行 {{when}}。",

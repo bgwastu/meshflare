@@ -374,6 +374,7 @@
       "statusLabel": "Integritas Konfigurasi",
       "healthyNotice": "Semua konfigurasi Cloudflare Zero Trust tersinkronisasi penuh dan sehat.",
       "degradedNotice": "Terdeteksi desinkronisasi antara status database dan Cloudflare Gateway.",
+      "staleSync": "Belum ada sinkronisasi DNS yang berhasil selama lebih dari satu jam. Periksa token API Cloudflare dan log server.",
       "outOfSync": "Tidak sinkron",
       "runNow": "Jalankan sekarang",
       "lastRun": "Terakhir dijalankan {{when}}.",

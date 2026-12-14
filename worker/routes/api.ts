@@ -87,6 +87,13 @@ api.onError((err, c) => {
     return err.res ?? c.json({ error: err.message }, err.status);
   }
   if (err instanceof CloudflareApiError) {
+    // The caller is fine; meshflare's own token is not. Passing 401 through would read as a logout.
+    if (err.status === 401 || err.status === 403) {
+      return c.json({
+        error: `Cloudflare rejected meshflare's API token (${err.message}). It may be revoked, expired or missing a permission.`,
+        errors: err.errors,
+      }, 502);
+    }
     return c.json({ error: err.message, errors: err.errors }, err.status >= 400 ? (err.status as 400) : 502);
   }
   console.error(err);

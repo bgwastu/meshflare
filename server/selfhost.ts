@@ -27,6 +27,7 @@ const env = {
   CLOUDFLARE_ACCOUNT_ID: process.env.CLOUDFLARE_ACCOUNT_ID?.trim() || "demo",
   CLOUDFLARE_API_TOKEN: process.env.CLOUDFLARE_API_TOKEN,
   MESHFLARE_PASSWORD: process.env.MESHFLARE_PASSWORD,
+  HEARTBEAT_URL: process.env.HEARTBEAT_URL?.trim(),
 } satisfies Env;
 
 const app = new Hono<{ Bindings: Env }>();

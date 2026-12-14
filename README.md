@@ -40,10 +40,19 @@ Required:
 
 Required token permissions:
 
-- Zero Trust Read
+- Account Settings Read
 - Zero Trust Write
-- Secure DNS Locations Write
-- Cloudflare Tunnel permissions, if managing Tunnels
+- Zero Trust Secure DNS Locations Write
+- Cloudflare One Connectors Write
+- Cloudflare One Networks Write
+- Cloudflare Tunnel Write
+
+The DNS filter holds up to 1,000 domains per Gateway list, within the account's
+limit of 100 lists. Lists are refreshed daily, a few per scheduled run, while the
+block rule stays active.
+
+Set `HEARTBEAT_URL` to an uptime-monitor URL to be alerted when scheduled
+maintenance stops succeeding.
 
 For automatic production deployments, connect the repository to the Worker with
 **Workers & Pages > Settings > Builds**:
@@ -53,6 +62,10 @@ Build:   bun install --frozen-lockfile && bun run build
 Deploy:  bun run deploy
 Branch:  main
 ```
+
+The build token must be a user API token with the default Workers Builds
+permissions plus **D1 Edit**, because the deploy command applies migrations. The
+automatically created token does not include D1.
 
 Build variables:
 
@@ -66,6 +79,7 @@ Runtime secrets:
 ```text
 CLOUDFLARE_API_TOKEN
 MESHFLARE_PASSWORD   # optional, 32+ characters
+HEARTBEAT_URL        # optional
 ```
 
 ## Self-Hosted

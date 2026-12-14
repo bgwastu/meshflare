@@ -374,6 +374,7 @@
       "statusLabel": "কনফিগারেশন অখণ্ডতা",
       "healthyNotice": "সমস্ত Cloudflare Zero Trust কনফিগারেশন সম্পূর্ণরূপে সিঙ্ক করা এবং সুস্থ।",
       "degradedNotice": "ডেটাবেস অবস্থা এবং Cloudflare Gateway এর মধ্যে অসামঞ্জস্য সনাক্ত হয়েছে।",
+      "staleSync": "এক ঘণ্টারও বেশি সময় ধরে কোনো DNS সিঙ্ক সফল হয়নি। Cloudflare API টোকেন ও সার্ভার লগ পরীক্ষা করুন।",
       "outOfSync": "সিঙ্কের বাইরে",
       "runNow": "এখনই চালান",
       "lastRun": "সর্বশেষ চালানো {{when}}।",

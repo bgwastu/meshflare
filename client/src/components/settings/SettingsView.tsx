@@ -18,6 +18,9 @@ type BusyKey = "domain" | "offline-days" | "filter-url" | "dns-filter" | "sync" 
 /** Suffixes in WARP's default Local Domain Fallback list; Gateway never sees them. */
 const FALLBACK_SUFFIXES = new Set(["local", "internal", "lan", "home.arpa", "corp", "private", "test", "arpa"]);
 
+/** The scheduled sync runs every 15 minutes. */
+const STALE_SYNC_MS = 60 * 60 * 1000;
+
 const cleanSuffix = (raw: string) => raw.trim().toLowerCase().replace(/^\.+/, "");
 
 export function SettingsView({ locked, onToast }: SettingsViewProps) {
@@ -102,6 +105,8 @@ export function SettingsView({ locked, onToast }: SettingsViewProps) {
   const filterMeta = dnsFilterStatusMeta(settings.dnsFilterStatus, settings.dnsFilterEnabled);
   const filterOperationPending = isDnsFilterBusy(settings);
   const dnsLocation = settings.dnsLocation;
+  const syncStale =
+    Boolean(settings.lastDnsSyncAt) && Date.now() - Date.parse(settings.lastDnsSyncAt!) > STALE_SYNC_MS;
 
   const handleSaveDomain = async () => {
     if (!suffix || suffix === settings.meshSuffix) return;
@@ -251,6 +256,9 @@ export function SettingsView({ locked, onToast }: SettingsViewProps) {
                 })}`
               : null}
           </p>
+          {settings.dnsFilterError && (
+            <p className="hint hint-warn" role="alert">{settings.dnsFilterError}</p>
+          )}
           <div className="field">
             <label htmlFor="filter-url">{t("settings.dnsFilter.customUrlLabel")}</label>
             <input
@@ -317,6 +325,9 @@ export function SettingsView({ locked, onToast }: SettingsViewProps) {
                 )}
               </button>
             </div>
+          )}
+          {syncStale && (
+            <p className="hint hint-warn" role="alert">{t("settings.maintenance.staleSync")}</p>
           )}
           <div className="maint-row">
             <div>

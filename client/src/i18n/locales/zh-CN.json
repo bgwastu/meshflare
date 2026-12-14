@@ -374,6 +374,7 @@
       "statusLabel": "配置一致性",
       "healthyNotice": "所有 Cloudflare Zero Trust 配置完全同步且运行良好。",
       "degradedNotice": "检测到数据库状态与 Cloudflare Gateway 之间存在不同步。",
+      "staleSync": "超过一小时没有成功的 DNS 同步。请检查 Cloudflare API 令牌和服务器日志。",
       "outOfSync": "未同步",
       "runNow": "立即运行",
       "lastRun": "上次运行 {{when}}。",

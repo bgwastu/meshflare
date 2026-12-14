@@ -374,6 +374,7 @@
       "statusLabel": "Integridad de Configuración",
       "healthyNotice": "Todas las configuraciones están completamente sincronizadas y saludables.",
       "degradedNotice": "Se detectaron diferencias entre la base de datos y Cloudflare Gateway.",
+      "staleSync": "No se ha completado ninguna sincronización DNS en más de una hora. Revisa el token de la API de Cloudflare y los registros del servidor.",
       "outOfSync": "Desincronizado",
       "runNow": "Ejecutar ahora",
       "lastRun": "Última ejecución {{when}}.",
